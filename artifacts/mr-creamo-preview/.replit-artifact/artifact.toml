@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Mr. Creamo Wholesale Store"
+description = "An Arabic right-to-left wholesale ordering storefront for Mr. Creamo, with saved shop details, repeat orders, WhatsApp inquiries, and an admin dashboard for orders and products."
+version = "1.0.0"
+id = "artifacts/mr-creamo-preview"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18609
+
+[services.development]
+run = "pnpm --filter @workspace/mr-creamo-preview run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mr-creamo-preview", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mr-creamo-preview/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18609"
+BASE_PATH = "/"
